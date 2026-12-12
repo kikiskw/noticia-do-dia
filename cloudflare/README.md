@@ -1,0 +1,30 @@
+# Proteção da página da TV
+
+`tv-worker.js` é um Cloudflare Worker para proteger a rota `/tv` com autenticação HTTP Basic. Usuário, senha e endereço completo da transmissão são lidos de secrets do Worker; não os coloque no código, no GitHub ou em mensagens.
+
+## Pré-requisitos
+
+- Conta Cloudflare com Workers habilitado.
+- A transmissão deve permitir incorporação em iframe.
+
+É possível publicar o Worker em um endereço `workers.dev`, sem domínio próprio. Também é possível usar uma rota no domínio próprio, se ele estiver configurado na Cloudflare. O endereço gratuito `kikiskw.github.io` sozinho não aplica autenticação. Até publicar o Worker e apontar o link para ele, a página inicial falha fechado.
+
+## Configuração
+
+1. No painel Cloudflare, crie e publique um Worker usando `tv-worker.js`. Ative o endereço `workers.dev` ou associe uma rota no seu domínio.
+2. Em **Settings → Variables and Secrets**, crie estes valores como **secrets**:
+   - `TV_USERNAME`: usuário exclusivo para o acesso à TV.
+   - `TV_PASSWORD`: senha nova, forte e não reutilizada.
+   - `TV_URL`: URL completa e autorizada da transmissão. Deve usar HTTPS e terminar em `/22`, sem query ou fragmento.
+3. Para domínio próprio, configure a rota `seu-dominio.example/tv*`. Para `workers.dev`, use a URL fornecida pelo Cloudflare.
+4. Se usar domínio próprio, ative HTTPS e, se disponível, uma regra de rate limiting para tentativas repetidas em `/tv`.
+5. Se usar `workers.dev`, substitua os dois `href="tv"` em `index.html` pela URL completa do Worker, incluindo `/tv`.
+6. Teste o endereço do Worker numa janela privada: deve pedir autenticação e só mostrar o player após credenciais válidas.
+
+Não reutilize senha que já foi compartilhada em conversa. Configure um novo segredo diretamente no painel Cloudflare; não o envie aqui.
+
+## Limites
+
+O Worker protege a página do site, não o serviço de transmissão. Uma pessoa autenticada pode copiar o endereço do vídeo das ferramentas do navegador; se a origem permitir acesso público direto, somente o provedor da transmissão pode restringir esse acesso. Proteja também as configurações DNS e o origin do site para evitar caminhos que contornem o Worker.
+
+Esta proteção **não fica ativa** até o Worker, os secrets e a rota/URL estarem configurados. Não publique o site como protegido antes de concluir esses passos.

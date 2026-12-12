@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Notícias do Brasil e cotações de mercado em tempo real.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src https://api.rss2json.com https://economia.awesomeapi.com.br https://api.coingecko.com; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <title>Notícia do Dia | Mercado em tempo real</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +22,7 @@
       <nav class="header-nav" aria-label="Navegação principal">
         <a href="#noticias">Notícias</a>
         <a href="#mercado">Mercado</a>
-        <a href="https://siv-legacy.socicam.azul.dev/22" target="_blank" rel="noopener noreferrer">Portal</a>
+        <a href="tv">TV protegida</a>
       </nav>
       <span class="live-badge"><i></i> Ao vivo</span>
     </div>
@@ -33,19 +35,28 @@
           <p class="eyebrow">Informação que move o Brasil</p>
           <h1>O que está acontecendo <span>agora.</span></h1>
           <p class="hero-text">Notícias recentes e indicadores do mercado em um só lugar, atualizados automaticamente.</p>
+
           <form id="search-form" class="search-box" role="search">
             <label class="sr-only" for="search-input">Buscar notícias</label>
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m21 21-4.35-4.35m2.35-5.65a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg>
-            <input id="search-input" type="search" placeholder="Buscar notícias..." autocomplete="off">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="m21 21-4.35-4.35m2.35-5.65a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/>
+            </svg>
+            <input id="search-input" type="search" placeholder="Buscar notícias..." autocomplete="off" maxlength="100" required>
             <button type="submit">Buscar</button>
           </form>
         </div>
+
         <aside id="mercado" class="market-card" aria-labelledby="market-title">
           <div class="card-heading">
-            <div><p class="eyebrow">Mercado agora</p><h2 id="market-title">Cotações</h2></div>
+            <div>
+              <p class="eyebrow">Mercado agora</p>
+              <h2 id="market-title">Cotações</h2>
+            </div>
             <span id="market-status" class="update-time">Atualizando...</span>
           </div>
-          <div id="market-grid" class="market-grid" aria-live="polite"><div class="market-loading">Carregando indicadores...</div></div>
+          <div id="market-grid" class="market-grid" aria-live="polite">
+            <div class="market-loading">Carregando indicadores...</div>
+          </div>
         </aside>
       </div>
     </section>
@@ -53,12 +64,18 @@
     <section id="noticias" class="news-section">
       <div class="container">
         <div class="section-heading">
-          <div><p class="eyebrow">Últimas atualizações</p><h2 id="news-title">Notícias em destaque</h2></div>
+          <div>
+            <p class="eyebrow">Últimas atualizações</p>
+            <h2 id="news-title">Notícias em destaque</h2>
+          </div>
           <button id="refresh-news" class="refresh-button" type="button">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 11a8.1 8.1 0 1 0-2.3 5.7M20 4v7h-7"/></svg>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M20 11a8.1 8.1 0 1 0-2.3 5.7M20 4v7h-7"/>
+            </svg>
             Atualizar
           </button>
         </div>
+
         <div id="news-status" class="status-message" role="status"></div>
         <div id="news-grid" class="news-grid" aria-live="polite"></div>
       </div>
@@ -67,13 +84,21 @@
     <section id="tv-ao-vivo" class="live-tv-section">
       <div class="container">
         <div class="section-heading">
-          <div><p class="eyebrow">Transmissão</p><h2>TV ao vivo</h2></div>
-          <a class="refresh-button" href="https://siv-legacy.socicam.azul.dev/22" target="_blank" rel="noopener noreferrer">Abrir em outra aba</a>
+          <div>
+            <p class="eyebrow">Transmissão</p>
+            <h2>TV ao vivo</h2>
+          </div>
         </div>
-        <div class="live-tv-frame">
-          <iframe src="https://siv-legacy.socicam.azul.dev/22" title="Transmissão da TV ao vivo" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <div class="live-tv-access">
+          <div>
+            <h3>Área protegida</h3>
+            <p>A transmissão exige autenticação. Entre pela página protegida para continuar.</p>
+          </div>
+          <a class="refresh-button" href="tv">Acessar TV ao vivo</a>
         </div>
-        <p class="live-tv-note">Se o vídeo não aparecer aqui, o site da transmissão pode bloquear a exibição incorporada. <a href="https://siv-legacy.socicam.azul.dev/22" target="_blank" rel="noopener noreferrer">Assista diretamente no site da TV.</a></p>
+        <p class="live-tv-note">
+          O acesso protegido só ficará ativo depois de publicar e configurar o serviço de autenticação.
+        </p>
       </div>
     </section>
   </main>
@@ -82,9 +107,10 @@
     <div class="container footer-content">
       <p>© <span id="year"></span> Notícia do Dia. Informações para consulta.</p>
       <p>Cotações podem sofrer atrasos. Consulte fontes oficiais para decisões financeiras.</p>
-      <p><a href="https://siv-legacy.socicam.azul.dev/22" target="_blank" rel="noopener noreferrer">Ao vivo: siv-legacy.socicam.azul.dev/22</a></p>
+      <p>TV ao vivo disponível pela área protegida.</p>
     </div>
   </footer>
+
   <script src="script.js"></script>
 </body>
 </html>
