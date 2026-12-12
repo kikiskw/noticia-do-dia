@@ -1,9 +1,11 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Notícias do Brasil e cotações de mercado em tempo real.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Notícias do Brasil e cotações do mercado em tempo real.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.rss2json.com https://economia.awesomeapi.com.br https://api.coingecko.com; form-action 'self'; upgrade-insecure-requests">
   <title>Notícia do Dia | Mercado em tempo real</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +22,6 @@
       <nav class="header-nav" aria-label="Navegação principal">
         <a href="#noticias">Notícias</a>
         <a href="#mercado">Mercado</a>
-        <a href="https://siv-legacy.socicam.azul.dev/22" target="_blank" rel="noopener noreferrer">Portal</a>
       </nav>
       <span class="live-badge"><i></i> Ao vivo</span>
     </div>
@@ -36,7 +37,7 @@
           <form id="search-form" class="search-box" role="search">
             <label class="sr-only" for="search-input">Buscar notícias</label>
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m21 21-4.35-4.35m2.35-5.65a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg>
-            <input id="search-input" type="search" placeholder="Buscar notícias..." autocomplete="off">
+            <input id="search-input" type="search" placeholder="Buscar notícias..." autocomplete="off" maxlength="100">
             <button type="submit">Buscar</button>
           </form>
         </div>
@@ -64,25 +65,12 @@
       </div>
     </section>
 
-    <section id="tv-ao-vivo" class="live-tv-section">
-      <div class="container">
-        <div class="section-heading">
-          <div><p class="eyebrow">Transmissão</p><h2>TV ao vivo</h2></div>
-          <a class="refresh-button" href="https://siv-legacy.socicam.azul.dev/22" target="_blank" rel="noopener noreferrer">Abrir em outra aba</a>
-        </div>
-        <div class="live-tv-frame">
-          <iframe src="https://siv-legacy.socicam.azul.dev/22" title="Transmissão da TV ao vivo" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        </div>
-        <p class="live-tv-note">Se o vídeo não aparecer aqui, o site da transmissão pode bloquear a exibição incorporada. <a href="https://siv-legacy.socicam.azul.dev/22" target="_blank" rel="noopener noreferrer">Assista diretamente no site da TV.</a></p>
-      </div>
-    </section>
   </main>
 
   <footer>
     <div class="container footer-content">
       <p>© <span id="year"></span> Notícia do Dia. Informações para consulta.</p>
       <p>Cotações podem sofrer atrasos. Consulte fontes oficiais para decisões financeiras.</p>
-      <p><a href="https://siv-legacy.socicam.azul.dev/22" target="_blank" rel="noopener noreferrer">Ao vivo: siv-legacy.socicam.azul.dev/22</a></p>
     </div>
   </footer>
   <script src="script.js"></script>
