@@ -1,6 +1,6 @@
 # Proteção da página da TV
 
-`tv-worker.js` é um Cloudflare Worker para proteger a rota `/tv` com autenticação HTTP Basic. Usuário, senha e endereço completo da transmissão são lidos de secrets do Worker; não os coloque no código, no GitHub ou em mensagens.
+`tv-worker.js` é um Cloudflare Worker para proteger a rota `/tv` com um formulário de login validado no servidor. Usuário, senha, segredo de sessão e endereço da transmissão são lidos de secrets do Worker; não os coloque no código, no GitHub ou em mensagens. Após o login, o Worker cria um cookie de sessão assinado, `HttpOnly`, `Secure`, `SameSite=Strict`, com validade de 30 minutos.
 
 ## Pré-requisitos
 
@@ -15,11 +15,12 @@
 2. Em **Settings → Variables and Secrets**, crie estes valores como **secrets**:
    - `TV_USERNAME`: usuário exclusivo para o acesso à TV.
    - `TV_PASSWORD`: senha nova, forte e não reutilizada.
+   - `TV_SESSION_SECRET`: segredo aleatório com pelo menos 32 caracteres para assinar sessões.
    - `TV_URL`: URL completa e autorizada da transmissão. Deve usar HTTPS e terminar em `/22`, sem query ou fragmento.
 3. Para domínio próprio, configure a rota `seu-dominio.example/tv*`. Para `workers.dev`, use a URL fornecida pelo Cloudflare.
 4. Se usar domínio próprio, ative HTTPS e, se disponível, uma regra de rate limiting para tentativas repetidas em `/tv`.
 5. Se usar `workers.dev`, substitua os dois `href="tv"` em `index.html` pela URL completa do Worker, incluindo `/tv`.
-6. Teste o endereço do Worker numa janela privada: deve pedir autenticação e só mostrar o player após credenciais válidas.
+6. Teste o endereço do Worker numa janela privada: deve mostrar o formulário, rejeitar credenciais incorretas e só mostrar o player após o login.
 
 Não reutilize senha que já foi compartilhada em conversa. Configure um novo segredo diretamente no painel Cloudflare; não o envie aqui.
 

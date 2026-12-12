@@ -32,7 +32,8 @@ Nenhum segredo, token ou chave de API foi encontrado nos arquivos examinados. N�
 - Respostas de consultas abortadas ou substituídas são ignoradas para evitar estado antigo na interface.
 - Erros continuam sendo apresentados com mensagens genéricas, sem expor detalhes técnicos ao visitante.
 - O iframe e os links diretos da TV foram removidos da página estática pública; a navegação aponta para `/tv`.
-- Adicionado um Cloudflare Worker que desafia com autenticação HTTP Basic e só entrega a página do player após validar credenciais configuradas como secrets fora do código.
+- Adicionado um Cloudflare Worker com formulário de login validado no servidor; só entrega o player após autenticar secrets fora do código.
+- O login cria cookie de sessão HMAC assinado, `HttpOnly`, `Secure`, `SameSite=Strict`, com validade de 30 minutos; há ação para encerrar a sessão.
 - O Worker retorna `503` se secrets/configuração faltarem, não permite cache público e adiciona CSP e cabeçalhos de segurança.
 
 ## Proteções verificadas no código
@@ -87,7 +88,7 @@ Para crescer com segurança:
 - [x] Nenhuma senha ou nome de usuário gravados nos arquivos do site; o endereço da transmissão deve ser configurado como secret no Cloudflare.
 - [x] Workflows com permissões mínimas declaradas e Actions fixadas por SHA.
 - [x] Verificação de sintaxe JavaScript (`node --check script.js`).
-- [ ] Publicar o Worker e configurar `TV_USERNAME`, `TV_PASSWORD` e `TV_URL` como secrets no Cloudflare.
+- [ ] Publicar o Worker e configurar `TV_USERNAME`, `TV_PASSWORD`, `TV_SESSION_SECRET` e `TV_URL` como secrets no Cloudflare.
 - [ ] Configurar a URL `workers.dev` ou domínio próprio/rota `/tv*`, HTTPS e rate limiting quando disponível.
 - [ ] Testar autenticação válida/inválida e confirmar que o player não aparece na página pública.
 - [ ] Confirmar que os workflows estão executando no GitHub após publicar os arquivos.
